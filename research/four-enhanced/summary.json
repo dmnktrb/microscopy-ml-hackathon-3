@@ -1,0 +1,26 @@
+{
+  "held_batch": {
+    "images": 125,
+    "top1": 0.976,
+    "exact_n": 111,
+    "exact": 0.888,
+    "pairwise": 0.9706666666666667,
+    "regret": 0.0016232948685829997
+  },
+  "validation": {
+    "images": 25,
+    "top1": 0.96,
+    "exact_n": 21,
+    "exact": 0.84,
+    "pairwise": 0.96,
+    "regret": 0.001138030648904933
+  },
+  "filtered": {
+    "images": 25,
+    "top1": 0.96,
+    "exact_n": 21,
+    "exact": 0.84,
+    "pairwise": 0.96,
+    "regret": 0.001138030648904933
+  }
+}

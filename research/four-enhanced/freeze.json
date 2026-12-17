@@ -1,0 +1,43 @@
+{
+  "approach": "multi-seed Random Forest proofread classifier + ExtraTrees quality regressor trained on non-proofread rows only",
+  "classifier": {
+    "model": "RandomForestClassifier",
+    "n_estimators": 500,
+    "max_features": "sqrt",
+    "min_samples_leaf": 2,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "quality_regressor": {
+    "model": "ExtraTreesRegressor",
+    "features": "all 158",
+    "training_rows": "three non-proofread candidates per training image (target = foreground mIoU vs proofread)",
+    "n_estimators": 800,
+    "max_features": 0.7,
+    "min_samples_leaf": 2,
+    "random_state": 17
+  },
+  "calibration": "proofread_score is the mean predicted proofread probability over five forests; estimated_miou clipped to [0,1]; ranks use the existing classifier-first, quality-order rule",
+  "training_images": "150 development public images for research/four-enhanced/model.joblib; out-of-fold rankings use the original 125/25 split and filtered 80-image fit",
+  "source_sha256": {
+    "segq/four_enhanced.py": "bf67ef42965cd4f2aab7a11cd61332592357ccdf7dd442e95042c1a2d8f35efe",
+    "segq/four_features.py": "de50d1b122e3f0b9d3a97ad91910f74c0ab69b42e7e4a1f223a0816394016f78",
+    "segq/four_quality.py": "364f7cc457790a7588483924ce1475838f1087cf092311e19cdc5d2f83d4220e",
+    "segq/fibsem.py": "0c44ba7e7b75c4a49f30764f4da3dae06e8f45a41b895f3505590248b9ae12ed",
+    "segq/scoring.py": "ff5a63b967a9ae3e2806a204caced4f905b0834db1b364c983aac6cd7bcc8ac7"
+  },
+  "artifact_sha256": {
+    "model.joblib": "5eb8a138719a011d7fcd852f4987f472d53f207ebec085f7359a9f7fea1e49d5",
+    "rankings.csv": "f65e7f791b1db48fe9fa4d72c7e35a909f98c4c5d710de09c4a4eec6d8ce9aa4",
+    "summary.json": "3899bab84e7c50df534be930e6d644ff16203d2a79bbabc5deda718281ceecbe",
+    "overlaps.csv": "b5f71de226b52ae9cece7ec1f82fd1f6483e7b150c42c61eb10cdee4df3e4d4c"
+  },
+  "python": "3.11.18",
+  "numpy": "2.4.6",
+  "sklearn": "1.9.1"
+}

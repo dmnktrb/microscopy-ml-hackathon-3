@@ -1,0 +1,7 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Keep frozen CSV/JSON artifacts stable across checkouts.
+*.csv text eol=lf
+*.json text eol=lf
+*.joblib binary
